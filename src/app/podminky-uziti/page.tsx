@@ -1,4 +1,11 @@
 import React from 'react';
+import { pageMetadata } from '@/lib/site';
+
+export const metadata = pageMetadata({
+    title: 'Podmínky užití webu',
+    description: 'Podmínky užití webu Biketime.cz, oficiálního distributora kol a elektrokol BULLS.',
+    path: '/podminky-uziti',
+});
 
 const proseStyles = [
     'prose prose-zinc max-w-none',

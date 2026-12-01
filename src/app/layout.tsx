@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SITE_URL } from '@/lib/site';
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import SiteHeader from "@/components/SiteHeader";
@@ -25,11 +26,11 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "Kola a elektrokola BULLS – Oficiální distribuce | Biketime.cz",
   description: "Objevte špičková německá kola BULLS. Biketime zajišťuje velkoobchodní prodej a technickou podporu pro partnery. Najděte nejnovější modely Sonic, Vuca a další.",
-  metadataBase: new URL('https://biketime.cz'),
+  metadataBase: new URL(SITE_URL),
   openGraph: {
     title: "Kola a elektrokola BULLS – Oficiální distribuce | Biketime.cz",
     description: "Objevte špičková německá kola BULLS. Biketime zajišťuje velkoobchodní prodej a technickou podporu pro partnery. Najděte nejnovější modely Sonic, Vuca a další.",
-    url: 'https://biketime.cz',
+    url: SITE_URL,
     siteName: 'Biketime',
     // Explicitly add image to ensure it's picked up by all platforms
     // Next.js will also auto-detect opengraph-image.png, but this ensures compatibility

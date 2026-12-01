@@ -1,9 +1,10 @@
 import type { MetadataRoute } from 'next';
 import { adminDb } from '@/lib/firebase-admin';
+import { SITE_URL } from '@/lib/site';
 
 export const revalidate = 86400; // refresh once a day
 
-const BASE_URL = 'https://biketime.cz';
+const BASE_URL = SITE_URL;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticRoutes: MetadataRoute.Sitemap = [

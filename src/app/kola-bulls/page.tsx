@@ -2,6 +2,8 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import JsonLd from '@/components/JsonLd';
+import { breadcrumbJsonLd } from '@/lib/site';
 
 interface BullsModel {
   id?: string;
@@ -34,10 +36,11 @@ export default function BullsBikesPage() {
 
   return (
     <div className="bg-gray-50 min-h-screen">
+      <JsonLd data={breadcrumbJsonLd([{ name: 'Kola Bulls', path: '/kola-bulls' }])} />
       <div className="py-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <h1 className="text-3xl font-bold text-gray-900 sm:text-4xl">BULLS Modelové Řady</h1>
+            <h1 className="text-3xl font-bold text-gray-900 sm:text-4xl">Kola Bulls</h1>
             <p className="mt-4 text-lg text-gray-500">
               Přehled modelových řad elektrokol BULLS pro rok 2026.
             </p>

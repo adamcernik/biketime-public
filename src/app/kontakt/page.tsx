@@ -1,12 +1,17 @@
 import KontaktMap from '@/components/KontaktMap';
+import JsonLd from '@/components/JsonLd';
+import { breadcrumbJsonLd, pageMetadata } from '@/lib/site';
 
-export const metadata = {
-  title: 'Kontakt | BikeTime',
-};
+export const metadata = pageMetadata({
+  title: 'Kontakt',
+  description: 'Kontakt na Biketime, oficiálního distributora kol BULLS: showroom a servis v Praze 8, telefon, e-mail a fakturační údaje.',
+  path: '/kontakt',
+});
 
 export default function KontaktPage() {
   return (
     <main className="min-h-screen bg-gray-50">
+      <JsonLd data={breadcrumbJsonLd([{ name: 'Kontakt', path: '/kontakt' }])} />
       <section className="max-w-6xl mx-auto px-4 py-12">
         <h1 className="text-3xl font-bold mb-8">Kontakt</h1>
 

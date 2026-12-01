@@ -8,6 +8,8 @@ import { track } from '@/lib/analytics';
 import { FilterSidebarV2 } from '@/components/catalog/FilterSidebarV2';
 import { useSearchParams, useRouter, usePathname } from 'next/navigation';
 import { useAuth } from '@/components/AuthProvider';
+import JsonLd from '@/components/JsonLd';
+import { breadcrumbJsonLd } from '@/lib/site';
 
 function CatalogNewContent() {
     const router = useRouter();
@@ -205,7 +207,7 @@ function CatalogNewContent() {
                     </svg>
                     Filtry
                 </button>
-                <span className="text-sm text-zinc-500">{total} kol</span>
+                <span className="text-sm text-zinc-500">{loading ? '' : `${total} kol`}</span>
             </div>
 
             {/* Mobile Filter Modal */}
@@ -306,7 +308,7 @@ function CatalogNewContent() {
                                     placeholder="Hledat model, barvu, kód..."
                                 />
                             </div>
-                            <span className="text-sm text-zinc-500">{total} produktů</span>
+                            <span className="text-sm text-zinc-500">{loading ? '' : `${total} kol`}</span>
                         </div>
 
                         {loading ? (
@@ -386,9 +388,17 @@ function CatalogNewContent() {
 }
 
 export default function CatalogNewPage() {
+    // The heading sits outside Suspense so it is in the server-rendered HTML
+    // (the catalog itself only renders client-side because of useSearchParams).
     return (
-        <Suspense fallback={<div className="min-h-screen bg-zinc-50 flex items-center justify-center"><div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div></div>}>
-            <CatalogNewContent />
-        </Suspense>
+        <div className="bg-zinc-50">
+            <JsonLd data={breadcrumbJsonLd([{ name: 'Katalog kol', path: '/catalog' }])} />
+            <div className="container-custom py-5 lg:pt-8 lg:pb-0">
+                <h1 className="text-2xl md:text-3xl font-bold text-zinc-900">Katalog kol</h1>
+            </div>
+            <Suspense fallback={<div className="min-h-screen bg-zinc-50 flex items-center justify-center"><div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div></div>}>
+                <CatalogNewContent />
+            </Suspense>
+        </div>
     );
 }

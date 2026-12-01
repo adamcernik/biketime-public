@@ -4,6 +4,8 @@ import { apiGet } from "@/lib/clientApi";
 import { useEffect, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+import JsonLd from '@/components/JsonLd';
+import { breadcrumbJsonLd } from '@/lib/site';
 
 const sanitize = (v?: string) => {
   const s = (v ?? '').toString().trim();
@@ -68,6 +70,7 @@ export default function InStockPage() {
 
   return (
     <main className="min-h-screen bg-gray-50">
+      <JsonLd data={breadcrumbJsonLd([{ name: 'Kola skladem', path: '/skladem' }])} />
       <header className="bg-white border-b">
         <div className="max-w-5xl mx-auto px-4 py-6">
           <h1 className="text-2xl md:text-3xl font-bold">

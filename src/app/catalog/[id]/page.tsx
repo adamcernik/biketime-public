@@ -5,6 +5,8 @@ import { findReplacementsForMissing } from '@/lib/catalog-fallback';
 import { isCatalogHidden, isProductPubliclyVisible } from '@/lib/preorderVisibility';
 import ProductDetailClient from './ProductDetailClient';
 import ProductUnavailable from '@/components/ProductUnavailable';
+import JsonLd from '@/components/JsonLd';
+import { breadcrumbJsonLd, pageMetadata } from '@/lib/site';
 
 // Existence is checked per request (catalog changes); the real detail content,
 // including auth-gated dealer prices, still loads client-side in ProductDetailClient.
@@ -23,10 +25,18 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
     const basic = await getBasic(id);
     if (!basic) {
         // Soft-404 fallback must not be indexed; links should still be followed.
-        return { title: 'Kolo už není v nabídce | Biketime', robots: { index: false, follow: true } };
+        return {
+            title: 'Kolo už není v nabídce | Biketime',
+            robots: { index: false, follow: true },
+            alternates: { canonical: `/catalog/${id}` },
+        };
     }
     const title = [basic.brand, basic.model, basic.year].filter(Boolean).join(' ');
-    return { title: `${title} | Biketime` };
+    return pageMetadata({
+        title,
+        description: `${title} – specifikace, velikosti a dostupnost u oficiálního distributora kol BULLS pro ČR a SR.`,
+        path: `/catalog/${id}`,
+    });
 }
 
 export default async function CatalogDetailPage({ params }: { params: Promise<{ id: string }> }) {
@@ -35,7 +45,18 @@ export default async function CatalogDetailPage({ params }: { params: Promise<{ 
 
     if (snap.exists) {
         const data = snap.data();
-        if (await isProductPubliclyVisible(id, data)) return <ProductDetailClient id={id} />;
+        if (await isProductPubliclyVisible(id, data)) {
+            const name = [data?.brand, data?.model, data?.year].filter(Boolean).join(' ');
+            return (
+                <>
+                    <JsonLd data={breadcrumbJsonLd([
+                        { name: 'Katalog kol', path: '/catalog' },
+                        { name: name || id, path: `/catalog/${id}` },
+                    ])} />
+                    <ProductDetailClient id={id} />
+                </>
+            );
+        }
         // Hidden from the catalog in admin — treat a shared link like a bike that
         // left the catalog (soft 404 with replacements), not a hard 404.
         if (isCatalogHidden(data)) {

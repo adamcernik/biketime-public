@@ -5,6 +5,8 @@ import React, { Suspense, useEffect, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useAuth } from '@/components/AuthProvider';
+import JsonLd from '@/components/JsonLd';
+import { breadcrumbJsonLd } from '@/lib/site';
 import { formatCzk, b2bAccessoryPrice, type AccessoryLevels } from '@/lib/accessoryPrice';
 
 type Accessory = {
@@ -101,7 +103,7 @@ function AccessoriesContent() {
           </svg>
           Filtry
         </button>
-        <span className="text-sm text-zinc-500">{total} produktů</span>
+        <span className="text-sm text-zinc-500">{loading ? '' : `${total} produktů`}</span>
       </div>
 
       {/* Mobile Filter Modal */}
@@ -170,7 +172,7 @@ function AccessoriesContent() {
                   placeholder="Hledat příslušenství..."
                 />
               </div>
-              <span className="text-sm text-zinc-500">{total} produktů</span>
+              <span className="text-sm text-zinc-500">{loading ? '' : `${total} produktů`}</span>
             </div>
 
             {loading ? (
@@ -303,9 +305,15 @@ function AccessoriesContent() {
 
 export default function AccessoriesPage() {
   return (
-    <Suspense fallback={<main className="min-h-screen bg-gray-50"><section className="max-w-5xl mx-auto px-4 py-6 text-gray-600">Načítám...</section></main>}>
-      <AccessoriesContent />
-    </Suspense>
+    <div className="bg-zinc-50">
+      <JsonLd data={breadcrumbJsonLd([{ name: 'Příslušenství', path: '/prislusenstvi' }])} />
+      <div className="container-custom py-5 lg:pt-8 lg:pb-0">
+        <h1 className="text-2xl md:text-3xl font-bold text-zinc-900">Příslušenství</h1>
+      </div>
+      <Suspense fallback={<main className="min-h-screen bg-zinc-50"><section className="max-w-5xl mx-auto px-4 py-6 text-gray-600">Načítám...</section></main>}>
+        <AccessoriesContent />
+      </Suspense>
+    </div>
   );
 }
 

@@ -1,6 +1,14 @@
 // import Link from "next/link";
 // import Image from "next/image";
 
+import { pageMetadata } from '@/lib/site';
+
+export const metadata = pageMetadata({
+    title: 'Tabulka velikostí BULLS',
+    description: 'Tabulka velikostí rámů kol a elektrokol BULLS: horská, trekingová, městská, gravel, silniční i dětská kola podle výšky postavy.',
+    path: '/size-guide',
+});
+
 export default function SizeGuidePage() {
     return (
         <main className="min-h-screen bg-zinc-50 pb-20">

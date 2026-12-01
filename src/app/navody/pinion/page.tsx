@@ -6,12 +6,12 @@ export const metadata: Metadata = {
   title: 'Pinion MGU — návod k ovládání, aplikace a nastavení | Biketime.cz',
   description:
     'Kompletní český návod k pohonu Pinion MGU E1.12 / E1.9 v kolech BULLS: ovládání, aplikace FIT E-Bike Control, funkce Smart.Shift (Auto.Shift, Pre.Select, Start.Select), správné řazení, údržba a chybová hlášení.',
-  alternates: { canonical: 'https://biketime.cz/navody/pinion' },
+  alternates: { canonical: '/navody/pinion' },
   openGraph: {
     title: 'Pinion MGU — návod k ovládání, aplikace a nastavení',
     description:
       'Jak správně ovládat pohon Pinion MGU, jakou aplikaci si stáhnout a jak si ho nastavit. Zpracováno podle oficiálních manuálů Pinion a FIT.',
-    url: 'https://biketime.cz/navody/pinion',
+    url: '/navody/pinion',
     type: 'article',
   },
 };

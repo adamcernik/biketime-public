@@ -5,6 +5,7 @@ export const metadata: Metadata = {
   title: "Ke stažení — návody a materiály | Biketime.cz",
   description:
     "Návody, průvodci a materiály ke stažení pro partnery a majitele kol BULLS.",
+  alternates: { canonical: "/ke-stazeni" },
 };
 
 const items = [

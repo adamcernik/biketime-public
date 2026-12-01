@@ -4,6 +4,11 @@ import FeaturedBikes from '@/components/FeaturedBikes';
 import HeroCarousel, { CarouselSlide } from '@/components/HeroCarousel';
 import ShopsMap from '@/components/ShopsMap';
 import { adminDb } from '@/lib/firebase-admin';
+import JsonLd from '@/components/JsonLd';
+import { siteJsonLd } from '@/lib/site';
+
+// Title/description come from the root layout; only the canonical is page-specific.
+export const metadata = { alternates: { canonical: '/' } };
 
 // Revalidate every hour
 export const revalidate = 60;
@@ -30,6 +35,7 @@ export default async function Home() {
 
   return (
     <main className="min-h-screen bg-white">
+      <JsonLd data={siteJsonLd} />
       <HeroCarousel slides={slides} />
 
       {/* Categories Grid */}

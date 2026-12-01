@@ -1,4 +1,11 @@
 import React from 'react';
+import { pageMetadata } from '@/lib/site';
+
+export const metadata = pageMetadata({
+    title: 'Zásady ochrany osobních údajů',
+    description: 'Jak Biketime zpracovává a chrání osobní údaje návštěvníků webu a obchodních partnerů.',
+    path: '/ochrana-osobnich-udaju',
+});
 
 const proseStyles = [
     'prose prose-zinc max-w-none',

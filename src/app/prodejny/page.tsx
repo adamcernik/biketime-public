@@ -5,6 +5,8 @@ import { Shop } from '@/types/Shop';
 import { MapPinIcon, GlobeAltIcon } from '@heroicons/react/24/outline';
 import ShopsMap from '@/components/ShopsMap';
 import { useGoogleMaps } from '@/lib/useGoogleMaps';
+import JsonLd from '@/components/JsonLd';
+import { breadcrumbJsonLd } from '@/lib/site';
 
 export default function PublicShopsPage() {
   const [shops, setShops] = useState<Shop[]>([]);
@@ -146,9 +148,20 @@ export default function PublicShopsPage() {
 
 
   if (loading) {
+    // Keep the heading in the server-rendered HTML while shops load client-side.
     return (
-      <div className="flex justify-center items-center min-h-[400px]">
-        <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-blue-500"></div>
+      <div className="bg-gray-50 min-h-screen">
+        <JsonLd data={breadcrumbJsonLd([{ name: 'Prodejny', path: '/prodejny' }])} />
+        <div className="py-12">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="text-center mb-12">
+              <h1 className="text-3xl font-bold text-gray-900 sm:text-4xl">Prodejny</h1>
+            </div>
+            <div className="flex justify-center items-center min-h-[400px]">
+              <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-blue-500"></div>
+            </div>
+          </div>
+        </div>
       </div>
     );
   }
@@ -176,6 +189,7 @@ export default function PublicShopsPage() {
 
   return (
     <div className="bg-gray-50 min-h-screen">
+      <JsonLd data={breadcrumbJsonLd([{ name: 'Prodejny', path: '/prodejny' }])} />
       <div className="py-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
