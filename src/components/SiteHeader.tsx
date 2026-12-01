@@ -79,7 +79,7 @@ export default function SiteHeader() {
         <Link href="/" className="relative h-10 w-[160px] logo-link z-50">
           <Image
             src={logoImage}
-            alt="Biketime Logo"
+            alt="Biketime"
             fill
             sizes="160px"
             priority

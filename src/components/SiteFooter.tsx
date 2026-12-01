@@ -13,7 +13,7 @@ export default function SiteFooter() {
             <Link href="/" className="block relative h-8 w-[120px] logo-link">
               <Image
                 src={logoWhiteImage}
-                alt="Biketime Logo"
+                alt="Biketime"
                 fill
                 sizes="120px"
                 className="object-contain logo-image"
