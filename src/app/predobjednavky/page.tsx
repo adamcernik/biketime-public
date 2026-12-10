@@ -16,7 +16,7 @@ import { useAuth } from '@/components/AuthProvider';
 import { apiGet } from '@/lib/clientApi';
 import { getOptimizedImageUrl } from '@/lib/imageUtils';
 import { sortSizes } from '@/lib/size-mapping';
-import { dealerPriceForMoc } from '@/lib/b2bPrice';
+import { cenikMoc, dealerPriceForMoc } from '@/lib/b2bPrice';
 
 const fmtCzk = (n: number) =>
   new Intl.NumberFormat('cs-CZ', { style: 'currency', currency: 'CZK', maximumFractionDigits: 0 }).format(n);
@@ -130,7 +130,10 @@ function ProductBlock({
             </Link>
           </div>
           {rows.map((row) => {
-            const rowMoc = Number(row.variants.find((v: any) => Number(v.price) > 0)?.price) || 0;
+            const rowVariant = row.variants.find((v: any) => Number(v.price) > 0);
+            const rowMoc = Number(rowVariant?.price) || 0;
+            // VOC se odvozuje z ceníkové (ZEG) MOC, ruční přepis MOC v adminu ji nemění.
+            const rowCenikMoc = cenikMoc(rowVariant);
             return (
             <div key={row.key} className="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-xl bg-zinc-50 px-3 py-2">
               <div className="text-sm text-zinc-700 min-w-[180px] flex-1">
@@ -143,7 +146,7 @@ function ProductBlock({
                       <span className="font-semibold text-zinc-900">{fmtCzk(rowMoc)}</span>
                       <span className="text-zinc-400"> MOC</span>
                       {!hideB2BPrices && CATEGORY_LABELS.map(({ level, label }) => {
-                        const voc = dealerPriceForMoc(product, level, rowMoc);
+                        const voc = dealerPriceForMoc(product, level, rowCenikMoc);
                         return voc ? (
                           <span key={level} className="text-zinc-500">
                             {' · '}

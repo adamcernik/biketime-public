@@ -8,7 +8,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { sortSizes, standardizeSize, detectCategory } from '@/lib/size-mapping';
 import { getOptimizedImageUrl } from '@/lib/imageUtils';
-import { variantDealerPrice } from '@/lib/b2bPrice';
+import { cenikMoc, variantDealerPrice } from '@/lib/b2bPrice';
 import { zegKwLabel } from '@/lib/zegDisplay';
 import { useCart } from '@/components/CartProvider';
 import { variantAvailability, isVariantOrderable, variantStockCount } from '@/lib/availability';
@@ -471,7 +471,8 @@ export default function ProductDetailClient({ id }: { id: string }) {
                                         && ((Number(v.stock) || Number(v.onHand) || Number(v.qty) || Number(v.b2bStockQuantity) || 0) > 0));
                                     b2bPrice = promoted
                                         ? Number((promoted as any).b2bPrice)
-                                        : variantDealerPrice(product, { price: currentMoc }, priceLevel);
+                                        // VOC z ceníkové (ZEG) MOC, ne z ručně přepsané — viz lib/b2bPrice.cenikMoc.
+                                        : variantDealerPrice(product, { price: variantsForPrice.map((v) => cenikMoc(v)).filter((p) => p > 0).reduce((m, p) => (m === 0 || p < m ? p : m), 0) }, priceLevel);
                                 }
 
                                 if (b2bPrice && !hideB2BPrices) {

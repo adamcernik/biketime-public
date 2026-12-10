@@ -16,7 +16,7 @@ import Image from 'next/image';
 import { useAuth } from '@/components/AuthProvider';
 import ProductCardV2 from '@/components/ProductCardV2';
 import { getOptimizedImageUrl } from '@/lib/imageUtils';
-import { dealerPriceForMoc, effectiveDealerLevel } from '@/lib/b2bPrice';
+import { cenikMoc, dealerPriceForMoc, effectiveDealerLevel } from '@/lib/b2bPrice';
 
 const fmtCzk = (n: number) =>
   new Intl.NumberFormat('cs-CZ', { style: 'currency', currency: 'CZK', maximumFractionDigits: 0 }).format(n);
@@ -39,7 +39,11 @@ function OfferRow({ product }: { product: any }) {
     const manual = Number(product.manualB2BPrice) || Number(product.b2bPrice) || 0;
     if (stockedManuals.length > 0) voc = Math.min(...stockedManuals);
     else if (!anyVariantManual && manual > 0) voc = manual;
-    else voc = dealerPriceForMoc(product, effectiveDealerLevel(product, priceLevel), product.minPrice);
+    else {
+      // VOC z nejnižší ceníkové (ZEG) MOC — ruční přepis MOC v adminu ji nemění.
+      const cenikMocs = variants.map((v: any) => cenikMoc(v)).filter((n: number) => n > 0);
+      voc = dealerPriceForMoc(product, effectiveDealerLevel(product, priceLevel), cenikMocs.length ? Math.min(...cenikMocs) : product.minPrice);
+    }
   }
 
   return (

@@ -19,6 +19,20 @@ type Level = 'A' | 'B' | 'C' | 'D';
 interface PricingVariant {
   price?: number | null;
   b2bPrice?: number | null;
+  /** MOC přepsána ručně v adminu (Sklad); původní ceníková MOC je v priceCenik. */
+  priceManual?: boolean | null;
+  priceCenik?: number | null;
+}
+
+/**
+ * Ceníková (ZEG) MOC varianty — základ pro odvození VOC. Ruční přepis MOC v adminu
+ * mění jen `price` (co vidí zákazník), dealerská cena se dál škáluje z původní
+ * ceníkové MOC, aby akční MOC nesnižovala VOC.
+ */
+export function cenikMoc(variant: PricingVariant | undefined | null): number {
+  if (!variant) return 0;
+  if (variant.priceManual === true) return Number(variant.priceCenik) || 0;
+  return Number(variant.price) || 0;
 }
 
 interface PricingProduct {
@@ -59,7 +73,7 @@ export function effectiveDealerLevel(
 /** The MOC the stored dealer levels were derived from (the anchor variant). */
 function anchorMoc(product: PricingProduct): number {
   const prices = (product.variants ?? [])
-    .map((v) => Number(v.price))
+    .map((v) => cenikMoc(v))
     .filter((p) => p > 0);
   const anchorA = Number(product.priceLevelsCzk?.A) || 0;
   if (anchorA > 0 && prices.length) {
@@ -108,5 +122,5 @@ export function variantDealerPrice(
   const anyVariantManual = (product.variants ?? []).some((v) => (Number(v.b2bPrice) || 0) > 0);
   const rootManual = Number(product.manualB2BPrice) || Number(product.b2bPrice) || 0;
   if (!anyVariantManual && rootManual > 0) return rootManual;
-  return dealerPriceForMoc(product, effectiveDealerLevel(product, level), Number(variant?.price) || null);
+  return dealerPriceForMoc(product, effectiveDealerLevel(product, level), cenikMoc(variant) || null);
 }
