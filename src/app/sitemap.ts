@@ -25,12 +25,23 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Product detail pages — best effort; never fail the sitemap on a data error
   let productRoutes: MetadataRoute.Sitemap = [];
   try {
-    const snapshot = await adminDb.collection('products_v2').get();
-    productRoutes = snapshot.docs.filter((d) => d.get('catalogHidden') !== true).map((d) => ({
-      url: `${BASE_URL}/catalog/${d.id}`,
-      changeFrequency: 'weekly' as const,
-      priority: 0.7,
-    }));
+    const [snapshot, preorderSettings] = await Promise.all([
+      adminDb.collection('products_v2').get(),
+      adminDb.collection('settings').doc('preorders').get(),
+    ]);
+    // Same gating as the detail page (isProductPubliclyVisible): preorder-only
+    // products return 404 unless the preorder section is open and lists them,
+    // so they must not be advertised here either.
+    const preordersOpen = preorderSettings.exists && preorderSettings.get('enabled') === true;
+    const idsRaw: unknown = preorderSettings.exists ? preorderSettings.get('productIds') : [];
+    const visiblePreorderIds = new Set<string>(preordersOpen && Array.isArray(idsRaw) ? idsRaw : []);
+    productRoutes = snapshot.docs
+      .filter((d) => d.get('catalogHidden') !== true && (d.get('preorderOnly') !== true || visiblePreorderIds.has(d.id)))
+      .map((d) => ({
+        url: `${BASE_URL}/catalog/${d.id}`,
+        changeFrequency: 'weekly' as const,
+        priority: 0.7,
+      }));
   } catch (e) {
     console.error('sitemap: failed to load products', e);
   }
